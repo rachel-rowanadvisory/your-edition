@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your edition</title>
+<!-- Your edition. A magazine of pieces where each reader keeps what they want into their own edition.
+     The edition is kept in the reader's own browser. Nothing is sent anywhere.
+     Made by Rachel McBride at Rowan Studio. MIT licence.
+     To make your own: change the six <article class="tile"> blocks below. That is all. -->
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@1,2&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--cream:#EFE9DC;--paper:#FCFBF8;--ink:#1C1A17;--grey:#6B655C;--orange:#FF5A36;--gold:#F4B142;
+--serif:"Zodiak",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--loud:"Anton",Impact,sans-serif;
+--pad:clamp(16px,4.2vw,60px);--g:clamp(5px,.62vw,9px);--cols:12;
+--u:calc((100vw - 2*var(--pad) - (var(--cols) - 1)*var(--g))/var(--cols));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--cream)}
+body{color:var(--ink);font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased;padding:0 var(--pad) 130px}
+a{color:inherit}
+.lab{font:500 clamp(10px,.78vw,11.5px)/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.top{display:flex;justify-content:space-between;padding:clamp(18px,2.4vw,34px) 0}
+.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+
+/* the magazine: one sheet of tiles */
+.wall{display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-auto-rows:var(--u);gap:var(--g)}
+.tile{position:relative;overflow:hidden;container-type:size;grid-area:var(--area);background:var(--bg,var(--ink));color:var(--fg,var(--cream))}
+.tile a.open{position:absolute;inset:0;text-decoration:none;color:inherit}
+.tile a.open:focus-visible{outline:4px solid var(--orange);outline-offset:-4px}
+.art{position:absolute;inset:0;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .art{transform:scale(1.03)}
+.art p{position:absolute;left:7cqw;right:7cqw;bottom:16cqh;font:900 clamp(26px,13cqw,150px)/.88 var(--serif);letter-spacing:-.025em}
+.tile h2{position:absolute;left:0;bottom:0;max-width:100%;padding:.7em .85em;background:var(--bg,var(--ink));font:600 clamp(9px,.74vw,11px)/1.25 var(--sans);letter-spacing:.02em}
+
+/* Keep: a folded corner on every tile */
+.save{position:absolute;top:0;right:0;z-index:2;display:flex;align-items:flex-start;background:none;border:0;padding:0;cursor:pointer;color:inherit;--f:clamp(38px,3.3vw,50px)}
+.save .fold{position:relative;flex:none;width:var(--f);height:var(--f);transform-origin:100% 0;transition:width .42s cubic-bezier(.2,1.8,.3,1),height .42s cubic-bezier(.2,1.8,.3,1)}
+.save .fold:before{content:"";position:absolute;inset:0;background:var(--cream);clip-path:polygon(0 0,100% 0,100% 100%)}
+.save .fold:after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bg,var(--ink)) 58%,#fff);clip-path:polygon(0 0,0 100%,100% 100%);transition:background .2s;filter:drop-shadow(-2px 3px 0 rgba(28,26,23,.18))}
+.save .fold i{position:absolute;left:15%;bottom:13%;z-index:1;font:600 calc(var(--f)*.4)/1 var(--sans);font-style:normal;color:var(--ink)}
+.save .lbl{align-self:stretch;display:flex;align-items:center;max-height:calc(var(--f)*.95);padding:0 .5em .08em .6em;font:italic 900 clamp(19px,1.75vw,28px)/1 var(--serif);letter-spacing:-.025em;background:var(--cream);color:var(--ink);opacity:0;transform:translateX(70%) scaleX(.4);transform-origin:100% 50%;transition:opacity .16s,transform .42s cubic-bezier(.2,1.8,.3,1)}
+.save:focus-visible{outline:none}
+.save:focus-visible .lbl{opacity:1;transform:none;max-height:calc(var(--f)*1.1)}
+.save:focus-visible .fold{width:calc(var(--f)*1.55);height:calc(var(--f)*1.55);outline:3px solid var(--gold);outline-offset:-3px}
+@media (hover:hover){.save:hover .lbl{opacity:1;transform:none;max-height:calc(var(--f)*1.1)}.save:hover .fold{width:calc(var(--f)*1.55);height:calc(var(--f)*1.55)}}
+.tile.saved .save{--f:clamp(54px,5.2vw,78px)}
+.tile.saved .save .fold:after{background:var(--orange)}
+.tile.saved .save .fold i{color:var(--paper)}
+.tile.saved .save .lbl{background:var(--orange);color:var(--paper)}
+.tile.on-orange.saved .save .fold:after,.tile.on-orange.saved .save .lbl{background:var(--ink)}
+.save.just .fold{animation:tuck .62s cubic-bezier(.2,1.7,.3,1)}
+@keyframes tuck{0%{transform:scale(.3)}45%{transform:scale(1.9)}100%{transform:none}}
+@media (hover:none),(max-width:760px){
+.save,.tile.saved .save{--f:40px;top:8px;right:8px;height:40px;min-width:40px;align-items:center;border-radius:20px;background:var(--cream);color:var(--ink);box-shadow:0 0 0 1.5px var(--ink),0 3px 0 rgba(28,26,23,.28);-webkit-tap-highlight-color:transparent}
+.save:after{content:"";position:absolute;inset:-7px}
+.save .fold,.save:hover .fold,.save:focus-visible .fold{width:40px;height:40px;transition:none}
+.save .fold:before,.save .fold:after{display:none}
+.save .fold i{position:static;display:grid;place-items:center;width:40px;height:40px;font:600 22px/1 var(--sans);color:var(--ink)}
+.save .lbl{display:none}
+.tile:first-child:not(.saved) .save .lbl{display:block;opacity:1;transform:none;background:none;max-height:none;padding:0 0 1px 15px;margin-right:-6px;font:italic 900 18px/40px var(--serif);color:var(--ink)}
+.tile.saved .save{background:var(--orange);box-shadow:0 0 0 1.5px var(--orange),0 3px 0 rgba(28,26,23,.28)}
+.tile.saved .save .fold i{color:var(--paper)}
+.tile.on-orange.saved .save{background:var(--ink);box-shadow:0 0 0 1.5px var(--paper),0 3px 0 rgba(28,26,23,.28)}
+.save.just{animation:kpop .42s cubic-bezier(.2,1.8,.3,1)}.save.just .fold{animation:none}
+.fly{border-radius:20px}
+}
+@keyframes kpop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:none}}
+
+/* the bar: what you have kept so far */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--cream);border-top:1.5px solid var(--ink);display:flex;align-items:center;gap:16px;padding:12px var(--pad);padding-bottom:max(12px,env(safe-area-inset-bottom));font:500 clamp(12.5px,.95vw,14.5px)/1.2 var(--sans)}
+.bar .sw{display:flex;gap:4px;flex:1;min-width:0;overflow:hidden}
+.bar .sw i{flex:none;width:22px;height:22px;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}}
+.bar a.go{flex:none;background:var(--ink);color:var(--cream);text-decoration:none;border-radius:99px;padding:.75em 1.3em;white-space:nowrap}
+.bar a.go:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.bar .n{white-space:nowrap}
+.fly{position:fixed;z-index:30;pointer-events:none;transform-origin:0 0;box-shadow:0 10px 30px rgba(28,26,23,.3)}
+
+/* your edition: the kept pieces as a list to read, print or email */
+#edition{display:none;max-width:1080px;margin:0 auto}
+body.ed #front{display:none} body.ed #edition{display:block}
+body.ed .bar,body.ed .fly{display:none}
+#edition .hd{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:clamp(40px,8vw,120px) 0 clamp(14px,1.6vw,24px);border-bottom:1.5px solid var(--ink)}
+#edition .hd h1{font:900 clamp(44px,7.6vw,120px)/.86 var(--serif);letter-spacing:-.02em}
+#edition .hd h1:focus{outline:none}
+#edition .hd span{font:500 clamp(10px,.78vw,11.5px)/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+#edition ol{list-style:none}
+#edition li{display:grid;grid-template-columns:clamp(72px,11vw,140px) 1fr auto;gap:clamp(14px,2.4vw,36px);padding:clamp(16px,2vw,28px) 0;border-bottom:1px solid var(--ink)}
+#edition .chip{aspect-ratio:1;align-self:start;padding:clamp(6px,.8vw,10px)}
+#edition .chip b{font:400 clamp(30px,4.6vw,64px)/.8 var(--loud)}
+#edition h2{font:600 clamp(22px,2.8vw,40px)/1.08 var(--serif);letter-spacing:-.01em}
+#edition h2 a{text-decoration:none} #edition h2 a:hover{text-decoration:underline;text-decoration-thickness:.05em}
+#edition li p{margin-top:.5em;max-width:34em;font-size:clamp(15px,1.2vw,18px);color:var(--grey)}
+#edition .st{display:inline-block;margin-top:1em;font:500 clamp(12px,.9vw,13.5px)/1 var(--sans)}
+#edition .st a{border:1px solid var(--ink);border-radius:99px;text-decoration:none;padding:.6em 1em;display:inline-block}
+#edition .st a:hover{background:var(--ink);color:var(--cream)}
+#edition .rm{align-self:start;font:400 13px/1 var(--sans);background:none;border:0;color:var(--grey);text-decoration:underline;cursor:pointer;padding:6px 0;min-height:28px}
+#edition .take{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,3vw,44px)}
+#edition .take button,#edition .take a{font:500 15px/1 var(--sans);background:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:99px;padding:.85em 1.4em;text-decoration:none;cursor:pointer}
+#edition .take button:hover,#edition .take a:hover{background:var(--ink);color:var(--cream)}
+#edition .end{margin-top:clamp(28px,3.4vw,52px);font:500 15px/1.2 var(--sans)}
+#edition .none{padding:8vh 0;font:italic 400 clamp(24px,3vw,40px)/1.1 var(--serif)}
+#edition .pu{display:none}
+footer{margin-top:clamp(28px,3vw,48px);font:400 clamp(12.5px,.95vw,14.5px)/1.4 var(--sans);color:var(--grey)}
+
+@media print{
+*{animation:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar,.fly,#edition .rm,#edition .end,#edition .take,#edition .st{display:none!important}
+body:not(.ed) .save{display:none}
+#edition .pu{display:block;margin-top:.5em;font:400 9.5pt/1.3 var(--sans);word-break:break-all}
+#edition li{break-inside:avoid}
+}
+@media (max-width:760px){
+:root{--cols:4}
+.wall{grid-auto-flow:dense}
+.tile{grid-area:auto;grid-column:span var(--pc,4);grid-row:span var(--pr,3)}
+.tile h2{font-size:9px}
+#edition li{grid-template-columns:64px 1fr}
+#edition .rm{grid-column:2;justify-self:start}
+.bar .pre{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="front">
+  <div class="top"><h1 class="lab">Your edition</h1><a class="lab" href="https://github.com/rachel-rowanadvisory/your-edition">Get the code</a></div>
+
+  <!-- THE PIECES. One <article> per piece. Change these six to your own.
+       data-id    a short name, no spaces, different for every piece
+       data-sw    the tile's colour (also its square in the bar and the edition)
+       data-line  the one line shown under the title in the reader's edition
+       --area     where the tile sits: row start / column start / row end / column end, on 12 columns
+       --pc --pr  how many of 4 columns and how many rows it takes on a phone
+       href       where the piece opens -->
+  <main class="wall">
+    <article class="tile" data-id="takeaways" data-sw="#1C1A17" data-line="Every time something is taken, a hole is punched." style="--bg:#1C1A17;--fg:#EFE9DC;--area:1/1/6/8;--pc:4;--pr:4">
+      <a class="open" href="https://github.com/rachel-rowanadvisory/takeaways"><div class="art"><p>Take&shy;aways</p></div><h2>Takeaways</h2></a>
+    </article>
+    <article class="tile" data-id="cut-it-down" data-sw="#F4B142" data-line="A room cuts a text until only the idea is left." style="--bg:#F4B142;--fg:#1C1A17;--area:1/8/4/13;--pc:2;--pr:3">
+      <a class="open" href="https://github.com/rachel-rowanadvisory/cut-it-down"><div class="art"><p>Cut it down</p></div><h2>Cut it down</h2></a>
+    </article>
+    <article class="tile" data-id="shop-window" data-sw="#000044" data-line="One piece in the window. It changes by itself." style="--bg:#000044;--fg:#EFE9DC;--area:4/8/8/11;--pc:2;--pr:3">
+      <a class="open" href="https://github.com/rachel-rowanadvisory/shop-window"><div class="art"><p>Shop window</p></div><h2>Shop window</h2></a>
+    </article>
+    <article class="tile on-orange" data-id="my-stance" data-sw="#FF5A36" data-line="A position, with the earlier versions kept underneath." style="--bg:#FF5A36;--fg:#1C1A17;--area:4/11/8/13;--pc:2;--pr:3">
+      <a class="open" href="https://github.com/rachel-rowanadvisory/my-stance"><div class="art"><p>My Stance</p></div><h2>My Stance</h2></a>
+    </article>
+    <article class="tile" data-id="field-of-marks" data-sw="#1F3A32" data-line="The same marks, gathered, placed and ranked." style="--bg:#1F3A32;--fg:#EFE9DC;--area:6/1/8/5;--pc:2;--pr:2">
+      <a class="open" href="https://github.com/rachel-rowanadvisory/field-of-marks"><div class="art"><p>Field of Marks</p></div><h2>Field of Marks</h2></a>
+    </article>
+    <article class="tile" data-id="your-piece" data-sw="#3C4EA0" data-line="Change this tile to a piece of your own." style="--bg:#3C4EA0;--fg:#EFE9DC;--area:6/5/8/8;--pc:2;--pr:2">
+      <a class="open" href="https://github.com/rachel-rowanadvisory/your-edition"><div class="art"><p>Your piece</p></div><h2>Your piece here</h2></a>
+    </article>
+  </main>
+
+  <footer>What you keep stays in this browser. Nothing is sent anywhere.</footer>
+</div>
+
+<section id="edition" aria-live="polite"></section>
+<div class="bar" id="bar" hidden></div>
+
+<script>
+(function(){
+  var KEY='your-edition.v1';      // change this name if you run two magazines on one site
+  var NAME='My edition';          // the subject line when a reader emails their edition to themselves
+
+  var store;
+  try{localStorage.setItem(KEY+'.t','1');localStorage.removeItem(KEY+'.t');store=localStorage}catch(e){store=null}
+  if(!store)return; // no storage: the page stays a plain magazine of links
+
+  var tiles={},order=[];
+  document.querySelectorAll('.tile').forEach(function(t){
+    var a=t.querySelector('a.open');
+    tiles[t.dataset.id]={el:t,href:a.href,name:a.querySelector('h2').textContent,line:t.dataset.line||'',sw:t.dataset.sw};
+    order.push(t.dataset.id);
+  });
+  function load(){try{var s=JSON.parse(store.getItem(KEY))||{};s.saved=(s.saved||[]).filter(function(x){return tiles[x.id]});s.read=s.read||{};return s}catch(e){return{saved:[],read:{}}}}
+  function keep(){store.setItem(KEY,JSON.stringify(state))}
+  var state=load();
+  function has(id){return state.saved.some(function(x){return x.id===id})}
+
+  var bar=document.getElementById('bar'),ed=document.getElementById('edition');
+  bar.hidden=false;
+
+  function drawBar(newId){
+    var n=state.saved.length;
+    if(!n){bar.innerHTML='<span class="n">Keep what you want to read.</span>';return}
+    var r=state.saved.filter(function(x){return state.read[x.id]}).length;
+    bar.innerHTML='<span class="n"><span class="pre">Your edition · </span>'+n+' kept'+(r?' · '+r+' read':'')+'</span><span class="sw">'+
+      state.saved.map(function(x){return '<i style="background:'+tiles[x.id].sw+';'+(x.id===newId?'':'animation:none;')+'box-shadow:inset 0 0 0 1px rgba(239,233,220,.35)"></i>'}).join('')+
+      '</span><a class="go" href="#edition">Read my edition →</a>';
+  }
+  function drawTiles(){
+    order.forEach(function(id){
+      var t=tiles[id],b=t.el.querySelector('.save'),on=has(id);
+      t.el.classList.toggle('saved',on);
+      b.innerHTML='<span class="lbl">'+(on?'Kept':'Keep')+'</span><span class="fold" aria-hidden="true"><i>'+(on?'✓':'+')+'</i></span>';
+      b.setAttribute('aria-pressed',on);
+      b.setAttribute('aria-label',(on?'Kept: ':'Keep: ')+t.name);
+    });
+  }
+  // the tile's colour flies down into the bar
+  function fly(from,colour){
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches||!from.animate)return;
+    var small=matchMedia('(hover:none),(max-width:760px)').matches,a=(small?from:from.parentNode).getBoundingClientRect(),f=document.createElement('i');
+    f.className='fly';f.style.background=colour;f.style.left=a.left+'px';f.style.top=a.top+'px';f.style.width=a.width+'px';f.style.height=a.height+'px';
+    document.body.appendChild(f);
+    var to=bar.getBoundingClientRect(),sw=bar.querySelector('.sw i:last-child'),tx=sw?sw.getBoundingClientRect().left:to.left+160,ty=sw?sw.getBoundingClientRect().top:to.top+10;
+    f.animate([{transform:'none',opacity:.92},{transform:'translate(0,-10px) scale(.94) rotate(-2deg)',opacity:.92,offset:.18},{transform:'translate('+(tx-a.left)+'px,'+(ty-a.top)+'px) scale('+(22/a.width)+','+(22/a.height)+')',opacity:1}],{duration:680,easing:'cubic-bezier(.6,0,.2,1)'}).onfinish=function(){f.remove()};
+  }
+  function toggle(id,from){
+    if(has(id)){state.saved=state.saved.filter(function(x){return x.id!==id})}
+    else{state.saved.push({id:id,at:Date.now()});if(from)fly(from,tiles[id].sw)}
+    keep();drawTiles();drawBar(has(id)?id:null);
+    if(has(id)&&from){tiles[id].el.querySelector('.save').classList.add('just')}
+  }
+  function ink(h){var n=parseInt(h.slice(1),16),l=(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255));return l>140?'#1C1A17':'#EFE9DC'}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function drawEdition(){
+    var n=state.saved.length;
+    var h='<header class="hd"><h1 tabindex="-1">Your edition</h1><span>'+n+(n===1?' piece':' pieces')+'</span></header>';
+    if(!n){h+='<p class="none">Nothing kept yet.</p>'}
+    else{
+      h+='<ol>'+state.saved.map(function(x,i){var t=tiles[x.id];
+        return '<li><div class="chip" style="background:'+t.sw+';color:'+ink(t.sw)+';box-shadow:inset 0 0 0 1px rgba(28,26,23,.2)"><b>'+('0'+(i+1)).slice(-2)+'</b></div>'+
+          '<div><h2><a href="'+t.href+'" data-read="'+x.id+'">'+esc(t.name)+'</a></h2><span class="pu">'+esc(t.href)+'</span><p>'+esc(t.line)+'</p>'+
+          '<span class="st">'+(state.read[x.id]?'✓ Read':'<a href="'+t.href+'" data-read="'+x.id+'">Read →</a>')+'</span></div>'+
+          '<button class="rm" data-rm="'+x.id+'" aria-label="Remove '+esc(t.name)+'">Remove</button></li>'}).join('')+'</ol>';
+      var body=NAME+'\n\n'+state.saved.map(function(x,i){var t=tiles[x.id];return ('0'+(i+1)).slice(-2)+'  '+t.name+'\n'+t.href}).join('\n\n')+'\n';
+      h+='<div class="take"><button type="button" data-print>Print or save as PDF</button><a href="mailto:?subject='+encodeURIComponent(NAME)+'&body='+encodeURIComponent(body)+'">Email it to myself</a></div>';
+    }
+    h+='<div class="end"><a href="#">← Back to the magazine</a></div>';
+    ed.innerHTML=h;
+  }
+  function route(focus){
+    var on=location.hash==='#edition';
+    document.body.classList.toggle('ed',on);
+    if(on){drawEdition();scrollTo(0,0);if(focus){var h=ed.querySelector('h1');h&&h.focus({preventScroll:true})}}
+  }
+
+  order.forEach(function(id){
+    var b=document.createElement('button');b.className='save';b.type='button';
+    b.addEventListener('click',function(){toggle(id,b)});
+    tiles[id].el.appendChild(b);
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest('[data-print]')){print();return}
+    var rm=e.target.closest('[data-rm]');
+    if(rm){toggle(rm.dataset.rm);drawEdition();return}
+    var a=e.target.closest('a[data-read], .tile a.open');
+    if(a){var id=a.dataset.read||a.parentNode.dataset.id;if(has(id)){state.read[id]=Date.now();keep()}}
+  });
+  addEventListener('hashchange',function(){route(true)});
+  addEventListener('pageshow',function(){state=load();drawTiles();drawBar();route(false)}); // coming back from a piece
+  drawTiles();drawBar();route(false);
+})();
+</script>
+</body>
+</html>
