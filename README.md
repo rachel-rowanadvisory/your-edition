@@ -1,4 +1,4 @@
-<a href="https://rachel-rowanadvisory.github.io/your-edition/"><img src="picture.svg" width="100%" alt="Your edition"></a>
+<a href="https://rachel-rowanadvisory.github.io/your-edition/"><img src="picture.svg" width="100%" alt="Open Your Edition. Coloured magazine pieces move into the reader’s own collection."></a>
 
 # Your edition
 
@@ -18,6 +18,10 @@ Open `index.html` in a browser and it runs.
 
 What a reader keeps stays in their own browser. Nothing is sent anywhere.
 
+Before publishing, check the title, author, canonical URL, preview image and links. Replace the originals with your own where applicable. Keep the licence notices.
+
 ## Whose it is
 
-Made by Rachel McBride at Rowan Studio. The code is yours to use under the MIT licence.
+Made by [Rachel McBride](https://github.com/rachel-rowanadvisory) at Rowan Studio. The code is yours to use under the MIT licence.
+
+[All six forms](https://github.com/rachel-rowanadvisory) · [Rowan Advisory](https://rowanadvisory.co.nz/)
